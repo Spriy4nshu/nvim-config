@@ -23,5 +23,13 @@ telescope.setup({
 	},
 })
 
-telescope.load_extension("fzf")
-telescope.load_extension("lazygit")
+-- Safely load extensions
+local function load_extension(extension_name)
+    local success, _ = pcall(telescope.load_extension, extension_name)
+    if not success then
+        vim.notify("Failed to load telescope extension: " .. extension_name, vim.log.levels.WARN)
+    end
+end
+
+-- Only load lazygit extension
+load_extension("lazygit")
