@@ -3,10 +3,13 @@ if not mason_status then
   return
 end
 
+-- Commenting out mason-lspconfig due to automatic_enable error
+--[[
 local mason_lspconfig_status, mason_lspconfig = pcall(require, "mason-lspconfig")
 if not mason_lspconfig_status then
   return
 end
+--]]
 
 local mason_null_ls_status, mason_null_ls = pcall(require, "mason-null-ls")
 if not mason_null_ls_status then
@@ -14,8 +17,12 @@ if not mason_null_ls_status then
 end
 
 
-mason.setup()
+mason.setup({
+  automatic_installation = false,
+})
 
+-- Commenting out mason_lspconfig setup due to automatic_enable error
+--[[
 mason_lspconfig.setup({
   ensure_installed = {
     "r_language_server",
@@ -29,7 +36,7 @@ mason_lspconfig.setup({
     "omnisharp",
     "biome",
     "vtsls",
-    "tsserver",
+    "ts_ls", -- Updated from tsserver
     "quick_lint_js",
     "jdtls",
     "jsonls",
@@ -39,8 +46,6 @@ mason_lspconfig.setup({
     "unocss",
     "cssmodules_ls",
     "cssls",
-    "omnisharp",
-    "omnisharp_mono",
     "arduino_language_server",
     "angularls",
     "hydra_lsp",
@@ -48,22 +53,20 @@ mason_lspconfig.setup({
     "vuels",
     "volar",
     "zls",
-    "vtsls",
-    "tsserver",
-    "biome",
     "terraformls",
     "rust_analyzer",
     "sqlls",
     "matlab_ls",
     "marksman",
     "ltex",
-  }
+  },
 })
+--]]
 
 mason_null_ls.setup({
   ensure_installed = {
     "prettier",
     "stylua",
     "eslint_d",
-  }
+  },
 })
