@@ -29,6 +29,7 @@ require("ps.core.colorscheme")
 -- Safely require other plugins
 local plugins_to_load = {
   "ps.plugins.comment",
+  "ps.plugins.nvim-web-devicons",
   "ps.plugins.nvim-tree",
   "ps.plugins.lualine",
   "ps.plugins.telescope",
