@@ -13,50 +13,31 @@ if not mason_null_ls_status then
   return
 end
 
-
 mason.setup()
 
 mason_lspconfig.setup({
   ensure_installed = {
-    "r_language_server",
-    "ruff_lsp",
-    "pylsp",
-    "sourcery",
-    "pyre",
-    "jedi_language_server",
-    "clangd",
-    "omnisharp_mono",
-    "omnisharp",
-    "biome",
-    "vtsls",
-    "tsserver",
-    "quick_lint_js",
-    "jdtls",
-    "jsonls",
+    -- Web Development
     "html",
-    "docker_compose_language_service",
-    "dockerls",
-    "unocss",
-    "cssmodules_ls",
     "cssls",
-    "omnisharp",
-    "omnisharp_mono",
-    "arduino_language_server",
-    "angularls",
-    "hydra_lsp",
-    "lemminx",
-    "vuels",
-    "volar",
-    "zls",
-    "vtsls",
-    "tsserver",
-    "biome",
-    "terraformls",
-    "rust_analyzer",
-    "sqlls",
-    "matlab_ls",
-    "marksman",
-    "ltex",
+    "ts_ls",  -- Updated TypeScript server (replaces deprecated tsserver)
+    "emmet_ls",
+    "tailwindcss",
+    "jsonls",
+    
+    -- Python
+    "pylsp",
+    "ruff",  -- Updated from deprecated ruff_lsp
+    
+    -- Lua
+    "lua_ls",
+    
+    -- Other languages
+    "clangd",        -- C/C++
+    "rust_analyzer", -- Rust
+    "jdtls",         -- Java
+    "dockerls",      -- Docker
+    "marksman",      -- Markdown
   }
 })
 
@@ -65,5 +46,7 @@ mason_null_ls.setup({
     "prettier",
     "stylua",
     "eslint_d",
-  }
+  },
+  -- Automatically set up with none-ls
+  automatic_setup = true,
 })
