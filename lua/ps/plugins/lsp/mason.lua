@@ -21,13 +21,10 @@ mason_lspconfig.setup({
     "html",
     "cssls",
     "ts_ls",  -- Updated TypeScript server (replaces deprecated tsserver)
-    "emmet_ls",
-    "tailwindcss",
     "jsonls",
     
     -- Python
-    "pylsp",
-    "ruff",  -- Updated from deprecated ruff_lsp
+    "pylsp",  -- Python LSP server (stable alternative)
     
     -- Lua
     "lua_ls",
@@ -35,8 +32,6 @@ mason_lspconfig.setup({
     -- Other languages
     "clangd",        -- C/C++
     "rust_analyzer", -- Rust
-    "jdtls",         -- Java
-    "dockerls",      -- Docker
     "marksman",      -- Markdown
   }
 })

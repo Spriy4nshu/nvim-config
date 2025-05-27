@@ -19,13 +19,7 @@ M.setup = function()
     vim.uv = {}
   end
 
-  -- Force reload any problematic modules if they failed previously
-  package.loaded["lspconfig"] = nil
-  package.loaded["lspconfig.util"] = nil
-  package.loaded["ibl"] = nil
-  package.loaded["ibl.inlay_hints"] = nil
-  
-  -- Apply direct patch to problematic plugins
+  -- Only apply patches if needed (don't clear package cache unnecessarily)
   M.patch_plugins()
 end
 
@@ -39,12 +33,16 @@ M.patch_plugins = function()
   local lspconfig_exists = vim.fn.filereadable(lspconfig_util_path) == 1
   local ibl_exists = vim.fn.filereadable(ibl_inlay_hints_path) == 1
   
-  if not lspconfig_exists or not ibl_exists then
+  if not lspconfig_exists and not ibl_exists then
     return
   end
   
   -- Create helper function to apply patch
   local function apply_patch(file_path, search_pattern, replacement)
+    if vim.fn.filereadable(file_path) == 0 then
+      return
+    end
+    
     local content = table.concat(vim.fn.readfile(file_path), "\n")
     if content:find(search_pattern) then
       content = content:gsub(search_pattern, replacement)
@@ -57,19 +55,23 @@ M.patch_plugins = function()
     end
   end
   
-  -- Patch lspconfig util.lua
-  apply_patch(
-    lspconfig_util_path,
-    "local uv = vim%.uv or vim%.loop",
-    "local uv = vim.loop or vim.uv or {}"
-  )
+  -- Patch lspconfig util.lua only if it exists and needs patching
+  if lspconfig_exists then
+    apply_patch(
+      lspconfig_util_path,
+      "local uv = vim%.uv or vim%.loop",
+      "local uv = vim.loop or vim.uv or {}"
+    )
+  end
   
-  -- Patch indent-blankline inlay_hints.lua
-  apply_patch(
-    ibl_inlay_hints_path,
-    "local uv = vim%.uv or vim%.loop",
-    "local uv = vim.loop or vim.uv or {}"
-  )
+  -- Patch indent-blankline inlay_hints.lua only if it exists and needs patching
+  if ibl_exists then
+    apply_patch(
+      ibl_inlay_hints_path,
+      "local uv = vim%.uv or vim%.loop",
+      "local uv = vim.loop or vim.uv or {}"
+    )
+  end
 end
 
 return M

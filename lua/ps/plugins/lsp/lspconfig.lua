@@ -1,20 +1,11 @@
 -- Make sure compatibility is loaded
 require("ps.core.compatibility").setup()
 
--- Try to load lspconfig with error handling
-local status_ok, lspconfig
--- Try to load with pcall first
-status_ok, lspconfig = pcall(require, "lspconfig")
+-- Load lspconfig
+local status_ok, lspconfig = pcall(require, "lspconfig")
 if not status_ok then
-  -- If failed, try to clear package cache and load again
-  package.loaded["lspconfig"] = nil
-  package.loaded["lspconfig.util"] = nil
-  status_ok, lspconfig = pcall(require, "lspconfig")
-  
-  if not status_ok then
-    vim.notify("lspconfig plugin not found, please run :PackerSync first", vim.log.levels.WARN)
-    return
-  end
+  vim.notify("lspconfig plugin not found, please run :PackerSync first", vim.log.levels.WARN)
+  return
 end
 
 -- import cmp-nvim-lsp plugin safely
@@ -44,7 +35,7 @@ local on_attach = function(client, bufnr)
 	keymap.set("n", "K", "<cmd>Lspsaga hover_doc<CR>", opts) -- show documentation for what is under cursor
 	keymap.set("n", "<leader>o", "<cmd>LSoutlineToggle<CR>", opts) -- see outline on right hand side
 
-	-- typescript specific keymaps (note: these may not work without the typescript plugin)
+	-- typescript specific keymaps
 	if client.name == "ts_ls" then
 		-- Basic LSP keymaps for TypeScript
 		keymap.set("n", "<leader>rf", "<cmd>lua vim.lsp.buf.rename()<CR>", opts) -- rename symbol
@@ -56,49 +47,46 @@ end
 local capabilities = cmp_nvim_lsp.default_capabilities()
 
 -- Change the Diagnostic symbols in the sign column (gutter)
--- (not in youtube nvim video)
 local signs = { Error = " ", Warn = " ", Hint = "ﴞ ", Info = " " }
 for type, icon in pairs(signs) do
 	local hl = "DiagnosticSign" .. type
 	vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
 end
 
--- configure html server
-lspconfig["html"].setup({
-	capabilities = capabilities,
-	on_attach = on_attach,
-})
+-- Only configure language servers that are installed via Mason
+-- Check if server is available before configuring
+local function setup_server(server_name, config)
+  local ok, _ = pcall(function()
+    lspconfig[server_name].setup(config or {
+      capabilities = capabilities,
+      on_attach = on_attach,
+    })
+  end)
+  if not ok then
+    vim.notify("Failed to setup " .. server_name .. " - server may not be installed", vim.log.levels.WARN)
+  end
+end
 
--- configure typescript server with ts_ls (updated from deprecated tsserver)
-lspconfig["ts_ls"].setup({
-	capabilities = capabilities,
-	on_attach = on_attach,
-})
+-- Configure HTML server
+setup_server("html")
 
--- configure css server
-lspconfig["cssls"].setup({
-	capabilities = capabilities,
-	on_attach = on_attach,
-})
+-- Configure TypeScript server
+setup_server("ts_ls")
 
--- configure tailwindcss server
-lspconfig["tailwindcss"].setup({
-	capabilities = capabilities,
-	on_attach = on_attach,
-})
+-- Configure CSS server
+setup_server("cssls")
 
--- configure emmet language server
-lspconfig["emmet_ls"].setup({
-	capabilities = capabilities,
-	on_attach = on_attach,
-	filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less", "svelte" },
-})
+-- Configure JSON server
+setup_server("jsonls")
 
--- configure lua server (with special settings)
-lspconfig["lua_ls"].setup({
+-- Configure Python server
+setup_server("pylsp")
+
+-- Configure Lua server (with special settings)
+setup_server("lua_ls", {
 	capabilities = capabilities,
 	on_attach = on_attach,
-	settings = { -- custom settings for lua
+	settings = {
 		Lua = {
 			-- make the language server recognize "vim" global
 			diagnostics = {
@@ -114,3 +102,12 @@ lspconfig["lua_ls"].setup({
 		},
 	},
 })
+
+-- Configure C/C++ server
+setup_server("clangd")
+
+-- Configure Rust server
+setup_server("rust_analyzer")
+
+-- Configure Markdown server
+setup_server("marksman")
