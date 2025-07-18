@@ -17,7 +17,12 @@ require("luasnip/loaders/from_vscode").lazy_load()
 
 vim.opt.completeopt = "menu,menuone,noselect"
 
+_G.cmp_enabled = true
+
 cmp.setup({
+  enabled = function()
+    return _G.cmp_enabled
+  end,
   snippet = {
     expand = function(args)
       luasnip.lsp_expand(args.body)
