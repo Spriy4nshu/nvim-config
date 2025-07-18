@@ -62,6 +62,13 @@ keymap.set("n", "gR", function()
 	require("trouble").toggle("lsp_references")
 end)
 
+-- Toggle Autocomplete
+keymap.set("n", "<leader>ac", function()
+	_G.toggle_cmp()
+end)
+
+keymap.set("n", "<leader>co", ":Copilot toggle<CR>", { noremap = true, silent = true })
+
 -- save file
 vim.keymap.set("n", "<C-s>", ":w<CR>")
 vim.keymap.set("i", "<C-s>", "<ESC>:w<CR>a")

@@ -45,3 +45,13 @@ cmp.setup({
     }),
   },
 })
+
+function _G.toggle_cmp()
+  if cmp.is_enabled() then
+    cmp.disable()
+    print("nvim-cmp disabled")
+  else
+    cmp.enable()
+    print("nvim-cmp enabled")
+  end
+end
