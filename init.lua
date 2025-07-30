@@ -4,11 +4,11 @@ require("ps.core.compatibility").setup()
 -- Setup plugin repair command
 require("ps.core.repair_plugins").create_fix_command()
 
--- Try to apply patches directly (commented out for v0.11.1)
--- pcall(function()
---   require("ps.patches.lspconfig_patch").apply()
---   require("ps.patches.indent_blankline_patch").apply()
--- end)
+-- Apply patches for v0.11.1 compatibility
+pcall(function()
+  require("ps.patches.lspconfig_patch").apply()
+  require("ps.patches.indent_blankline_patch").apply()
+end)
 
 -- Then load plugins setup to ensure we have all plugins
 require("ps.plugins-setup")
