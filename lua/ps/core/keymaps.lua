@@ -62,6 +62,29 @@ keymap.set("n", "gR", function()
 	require("trouble").toggle("lsp_references")
 end)
 
+-- Toggle Autocomplete
+keymap.set("n", "<leader>ac", function()
+	_G.cmp_enabled = not _G.cmp_enabled
+	if _G.cmp_enabled then
+		print("nvim-cmp enabled")
+	else
+		print("nvim-cmp disabled")
+	end
+end)
+
+local copilot_enabled = true
+keymap.set("n", "<leader>co", function()
+  if copilot_enabled then
+    vim.cmd("Copilot disable")
+    copilot_enabled = false
+	print("Copilot disabled")
+  else
+    vim.cmd("Copilot enable")
+    copilot_enabled = true
+	print("Copilot enabled")
+  end
+end, { noremap = true, silent = true })
+
 -- save file
 vim.keymap.set("n", "<C-s>", ":w<CR>")
 vim.keymap.set("i", "<C-s>", "<ESC>:w<CR>a")
