@@ -4,7 +4,7 @@ local keymap = vim.keymap
 
 -- general keymaps
 
-keymap.set("i", "jk", "<ESC>")
+keymap.set("i", "fj", "<ESC>")
 
 keymap.set("n", "<leader>nh", ":nohl<CR>")
 
