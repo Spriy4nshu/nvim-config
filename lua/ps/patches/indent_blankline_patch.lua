@@ -29,7 +29,10 @@ M.apply = function()
     
     return true
   else
-    vim.notify("No changes needed or pattern not found in indent-blankline", vim.log.levels.INFO)
+    -- Only show message if debugging is enabled
+    if vim.env.NVIM_DEBUG_PATCHES then
+      vim.notify("No changes needed or pattern not found in indent-blankline", vim.log.levels.INFO)
+    end
     return false
   end
 end
