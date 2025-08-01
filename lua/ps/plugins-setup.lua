@@ -37,6 +37,9 @@ return packer.startup(function(use)
 	use({ "catppuccin/nvim", as = "catppuccin" })
 	use("sainnhe/sonokai")
 	use("sainnhe/edge")
+	-- VS Code-like themes
+	use("Mofiqul/vscode.nvim")
+	use("marko-cerovac/material.nvim")
 
 	-- tmux & split window navigator
 	use("christoomey/vim-tmux-navigator")
