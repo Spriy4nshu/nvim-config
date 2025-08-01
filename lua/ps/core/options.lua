@@ -22,7 +22,7 @@ opt.smartcase = true
 
 -- appearance
 opt.background = "dark"
-opt.signcolumn = "yes"
+opt.signcolumn = "no" -- Disable signcolumn to remove all gutter symbols
 
 -- backspace
 opt.backspace = "indent,eol,start"
