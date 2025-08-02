@@ -42,6 +42,7 @@ local plugins_to_load = {
   "ps.plugins.treesitter",
   "ps.plugins.gitsigns",
   "ps.plugins.hop",
+  "ps.plugins.flash",
   "ps.plugins.indent-blankline",
   "ps.plugins.illuminate",
   "ps.plugins.lazygit",

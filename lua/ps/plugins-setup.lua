@@ -117,6 +117,14 @@ return packer.startup(function(use)
 		end,
 	})
 
+	-- flash plugin (alternative to hop)
+	use({
+		"folke/flash.nvim",
+		config = function()
+			require("ps.plugins.flash")
+		end,
+	})
+
 	-- indent-blankline plugin
 	use("lukas-reineke/indent-blankline.nvim")
 
