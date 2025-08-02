@@ -114,6 +114,9 @@ return packer.startup(function(use)
 		end,
 	})
 
+	-- flash plugin for enhanced motion
+	use("folke/flash.nvim")
+
 	-- indent-blankline plugin
 	use("lukas-reineke/indent-blankline.nvim")
 
