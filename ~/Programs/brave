@@ -1,0 +1,15 @@
+#!/bin/bash
+export TMPDIR="/tmp"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+
+# Set up a temporary crash database to avoid the crashpad error
+mkdir -p /tmp/brave-crash-db
+exec ~/Programs/brave-extracted/opt/brave.com/brave/brave-browser \
+    --crash-dumps-dir=/tmp/brave-crash-db \
+    --no-sandbox \
+    --disable-crash-reporter \
+    --disable-dev-shm-usage \
+    --disable-gpu \
+    "$@"

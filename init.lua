@@ -49,6 +49,7 @@ local plugins_to_load = {
   "ps.plugins.symbols-outline",
   "ps.plugins.trouble",
   "ps.plugins.bufferline",
+  "ps.plugins.avante",
   "ps.plugins.copilot"
 }
 
