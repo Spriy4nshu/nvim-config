@@ -100,7 +100,7 @@ lualine.setup({
 		lualine_x = {
 			{
 				'diagnostics',
-				sources = { 'nvim_diagnostic', 'nvim_lsp' },
+				sources = { 'nvim_lsp' },
 				symbols = { error = ' ', warn = ' ', info = ' ', hint = ' ' },
 				diagnostics_color = {
 					color_error = { fg = vscode_colors.red },
