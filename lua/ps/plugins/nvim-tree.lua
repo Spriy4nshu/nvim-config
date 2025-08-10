@@ -82,10 +82,10 @@ nvimtree.setup({
         folder = {
           arrow_closed = "",
           arrow_open = "",
-          default = "",
-          open = "",
-          empty = "",
-          empty_open = "",
+          default = "󰉋",     -- More distinctive closed folder icon
+          open = "󰝰",        -- More distinctive open folder icon
+          empty = "󰉖",       -- More distinctive empty folder icon
+          empty_open = "󰷏",  -- More distinctive empty open folder icon
           symlink = "",
           symlink_open = "",
         },
@@ -216,7 +216,7 @@ vim.cmd([[
   highlight NvimTreeNormal guibg=#252526
   highlight NvimTreeNormalNC guibg=#252526
   highlight NvimTreeCursorLine guibg=#2a2d2e
-  highlight NvimTreeFolderIcon guifg=#C586C0
-  highlight NvimTreeOpenedFolderIcon guifg=#C586C0
+  highlight NvimTreeFolderIcon guifg=#007ACC
+  highlight NvimTreeOpenedFolderIcon guifg=#007ACC
   highlight NvimTreeFileIcon guifg=#BBBBBB
 ]])
