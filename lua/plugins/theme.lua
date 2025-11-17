@@ -1,0 +1,1 @@
+/home/yama/.config/omarchy/current/theme/neovim.lua
